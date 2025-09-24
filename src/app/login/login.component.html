@@ -1,0 +1,81 @@
+<div class="page-wrapper">
+  <div class="login-container">
+    <h2>Login Page</h2>
+
+    <form (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+
+      <!-- Email Field -->
+      <div class="p-field">
+        <label for="username"><strong>Email</strong></label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          #usernameField="ngModel"
+          required
+          maxlength="30"
+          pattern="^[a-zA-Z._%+-][a-zA-Z0-9._%+-]*@gmail\.(com|in)$"
+          placeholder="Enter your Gmail address"
+        />
+
+        <div class="error" *ngIf="usernameField.invalid && usernameField.touched">
+          <div *ngIf="usernameField.errors?.['required']">
+            Email is required.
+          </div>
+          <div *ngIf="usernameField.errors?.['maxlength']">
+            Maximum 30 characters allowed.
+          </div>
+          <div *ngIf="usernameField.errors?.['pattern']">
+            Please enter a valid Gmail address (e.g., example@gmail.com).
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="p-field">
+        <label for="password"><strong>Password</strong></label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          #passwordField="ngModel"
+          required
+          minlength="8"
+          maxlength="12"
+          placeholder="Enter your password"
+        />
+
+        <div class="error" *ngIf="passwordField.invalid && passwordField.touched">
+          <div *ngIf="passwordField.errors?.['required']">
+            Password is required.
+          </div>
+          <div *ngIf="passwordField.errors?.['minlength'] || passwordField.errors?.['maxlength']">
+            Password must be between 8 and 12 characters.
+          </div>
+        </div>
+
+        <div
+          class="error"
+          *ngIf="passwordField.touched && passwordField.valid && !isPasswordValid(password)"
+        >
+          Password must include uppercase, lowercase, number, and special character.
+        </div>
+      </div>
+
+      <!-- Form-level error -->
+      <div class="form-error" *ngIf="formError">
+        {{ formError }}
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid || !isPasswordValid(password)"
+      >
+        Login
+      </button>
+    </form>
+  </div>
+</div>

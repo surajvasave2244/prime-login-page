@@ -1,0 +1,79 @@
+<div class="dashboard-wrapper">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">💼 MyPortfolio</div>
+    <div class="nav-links">
+      <a routerLink="home" routerLinkActive="active">Home</a>
+      <a routerLink="about" routerLinkActive="active">About</a>
+      <a routerLink="contact" routerLinkActive="active">Contact</a>
+
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Dashboard Content -->
+  <main class="dashboard-content">
+    <!-- Intro Section -->
+    <section class="intro-section">
+      <h1>👋 Hello, I'm <span class="highlight">Suraj Vasave</span></h1>
+      <p>Welcome to my interactive portfolio dashboard. Choose a category below to explore more about my profile.</p>
+    </section>
+
+    <!-- Grid of Cards -->
+    <section class="grid-section">
+      <div class="card-item" (click)="selectSection('education')">
+        <i class="pi pi-book"></i>
+        <span>Education</span>
+      </div>
+      <div class="card-item" (click)="selectSection('skills')">
+        <i class="pi pi-cog"></i>
+        <span>Skills</span>
+      </div>
+      <div class="card-item" (click)="selectSection('projects')">
+        <i class="pi pi-folder"></i>
+        <span>Projects</span>
+      </div>
+      <div class="card-item" (click)="selectSection('experience')">
+        <i class="pi pi-briefcase"></i>
+        <span>Experience</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Section Display -->
+    <section class="details-section" *ngIf="selectedSection === 'education'">
+      <h2>🎓 Education</h2>
+      <ul>
+        <li><strong>B.Tech (CS)</strong> – SPPU University (2021–2024)</li>
+        <li><strong>HSC</strong> – ABC College (2017–2019)</li>
+        <li><strong>SSC</strong> – DEF High School (2016–2017)</li>
+      </ul>
+    </section>
+
+    <section class="details-section" *ngIf="selectedSection === 'skills'">
+      <h2>💻 Skills</h2>
+      <ul>
+        <li>Angular, TypeScript, JavaScript</li>
+        <li>HTML5, CSS3, SCSS</li>
+        <li>Node.js, Express</li>
+        <li>MongoDB, Firebase</li>
+      </ul>
+    </section>
+
+    <section class="details-section" *ngIf="selectedSection === 'projects'">
+      <h2>📁 Projects</h2>
+      <ul>
+        <li><strong>Portfolio Website</strong> – Angular + PrimeNG + Firebase</li>
+        <li><strong>Task Manager</strong> – Full Stack MERN Application</li>
+        <li><strong>Blog Platform</strong> – Angular + Node.js + MongoDB</li>
+      </ul>
+    </section>
+
+    <section class="details-section" *ngIf="selectedSection === 'experience'">
+      <h2>🏢 Experience</h2>
+      <p><strong>Web Developer Intern</strong> at ABC Corp — Built dynamic front-ends using Angular (3 months)</p>
+    </section>
+
+    <!-- ✅ Add router outlet to display routed content -->
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,56 @@
+.app-container {
+  background: linear-gradient(to right, #c1f0a9, #a7d8ce);
+  min-height: 100vh;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: purple;
+}
+
+nav a.active {
+  font-weight: bold;
+}
+
+main {
+  margin-top: 40px;
+}
+
+/* Styling for login card, to reuse */
+.login-card {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 30px;
+  background: linear-gradient(to bottom, #00aaff, #007fff);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: black;
+  text-align: center;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 10px;
+  margin: 15px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+.login-card button {
+  width: 100%;
+  background-color: #15af15;
+  color: white;
+  padding: 10px;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
